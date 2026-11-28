@@ -34,7 +34,7 @@ function HaterList() {
                             setHaters(newHaters);
                             setHasEmpty(anyEmpty(newHaters));
                             setResult(null);
-                        }}>Remove row</button>
+                        }}>Remove these haters</button>
                 </div>
             ))}
             <button className="bg-green-500 hover:bg-green-700 text-white font-bold py-2 px-4 rounded m-auto"
@@ -44,7 +44,7 @@ function HaterList() {
                     setHasEmpty(true);
                     setHaters(newHaters);
                     setResult(null);
-                }}>Add row</button>
+                }}>Add another pair of haters</button>
             <br />
             <button className={hasEmpty ?
                 "bg-blue-200 text-white font-bold py-2 px-4 rounded m-auto" :
@@ -53,7 +53,7 @@ function HaterList() {
                 onClick={() => {
                     const canBeSeated = canSeat([], haters);
                     setResult(canBeSeated ? "Yes, they can be seated at two tables!" : "No, they cannot be seated at two tables!");
-                }}>Can they be seated?</button>
+                }}>Can these haters be seated at two tables?</button>
             {result && <p>{result}</p>}
         </div>
     );
