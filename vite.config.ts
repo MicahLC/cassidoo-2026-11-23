@@ -7,5 +7,5 @@ export default defineConfig({
   build: {
     outDir: "dist",
   },
-  base: '/cassidoo-2026-MM-DD/'
+  base: '/cassidoo-2026-11-23/'
 });
