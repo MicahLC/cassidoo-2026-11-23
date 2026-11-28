@@ -8,7 +8,7 @@ export function canSeat(guests : GuestList, pairs : GuestPairList) : Boolean {
     var table2 = new Set<Guest>()
 
     // Need to sort alphabetically no matter the order so that we handle all of a certain guests conditions before any others
-    pairs.sort((pair1, pair2) => {
+    pairs = [...pairs].sort((pair1, pair2) => {
         var pair1First = pair1[0].localeCompare(pair1[1]) < 0 ? pair1[0] : pair1[1]
         var pair2First = pair2[0].localeCompare(pair2[1]) < 0 ? pair2[0] : pair2[1]
         return pair1First.localeCompare(pair2First)
