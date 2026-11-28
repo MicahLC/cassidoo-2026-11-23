@@ -8,8 +8,8 @@ describe("canSeat", () => {
 
   it("handles email example #2", () => {
     expect(canSeat(["Ang", "Ben", "Cam"], [
-  ["Ang", "Ben"], ["Ben", "Cam"], ["Cam", "Ang"]
-])).to.equal(false);
+      ["Ang", "Ben"], ["Ben", "Cam"], ["Cam", "Ang"]
+    ])).to.equal(false);
   });
 
   it("handles email example #3", () => {
