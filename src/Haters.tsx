@@ -14,7 +14,7 @@ function HaterList() {
     const [haters, setHaters] = useState<GuestPairList>([["", ""]]);
     const [result, setResult] = useState<string | null>(null);
     const [hasEmpty, setHasEmpty] = useState<boolean>(true);
-    function anyEmpty(h : GuestPairList) : boolean {
+    function anyEmpty(h: GuestPairList): boolean {
         return h.some(pair => pair[0] === "" || pair[1] === "");
     }
     return (
@@ -37,7 +37,7 @@ function HaterList() {
                         }}>Remove row</button>
                 </div>
             ))}
-            <button className="bg-green-500 hover:bg-blue-700 text-white font-bold py-2 px-4 rounded m-auto"
+            <button className="bg-green-500 hover:bg-green-700 text-white font-bold py-2 px-4 rounded m-auto"
                 onClick={() => {
                     const newHaters = [...haters];
                     newHaters.push(["", ""]);
@@ -46,12 +46,14 @@ function HaterList() {
                     setResult(null);
                 }}>Add row</button>
             <br />
-            <button className="bg-blue-500 hover:bg-blue-700 text-white font-bold py-2 px-4 rounded m-auto"
-            disabled={hasEmpty}
-            onClick={() => {
-                const canBeSeated = canSeat([], haters);
-                setResult(canBeSeated ? "Yes, they can be seated at two tables!" : "No, they cannot be seated at two tables!");
-            }}>Can they be seated?</button>
+            <button className={hasEmpty ?
+                "bg-blue-200 text-white font-bold py-2 px-4 rounded m-auto" :
+                "bg-blue-500 hover:bg-blue-700 text-white font-bold py-2 px-4 rounded m-auto"}
+                disabled={hasEmpty}
+                onClick={() => {
+                    const canBeSeated = canSeat([], haters);
+                    setResult(canBeSeated ? "Yes, they can be seated at two tables!" : "No, they cannot be seated at two tables!");
+                }}>Can they be seated?</button>
             {result && <p>{result}</p>}
         </div>
     );
