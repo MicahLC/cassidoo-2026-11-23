@@ -15,7 +15,7 @@ function HaterList() {
     const [result, setResult] = useState<string | null>(null);
     const [hasEmpty, setHasEmpty] = useState<boolean>(true);
     function anyEmpty(h: GuestPairList): boolean {
-        return h.some(pair => pair[0] === "" || pair[1] === "");
+        return h.length === 0 || h.some(pair => pair[0] === "" || pair[1] === "");
     }
     return (
         <div className="flex flex-col gap-4">
