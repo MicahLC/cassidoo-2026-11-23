@@ -2,11 +2,22 @@ import { canSeat, GuestPairList } from "./canSeat.js";
 import { useState } from "react";
 
 function PairOfHaters({ hater1, hater2, onChange }: { hater1: string; hater2: string; onChange: (hater1: string, hater2: string) => void }) {
+    const cssClasses = "bg-gray-200 border border-gray-300 rounded py-2 px-2 focus:outline-none focus:ring-2 focus:ring-blue-500 max-w-1/3";
     return (
-        <div className="flex flex-row justify-center gap-4">
-            <input type="text" placeholder="Enter hater 1's name" value={hater1} onChange={(e) => onChange(e.target.value, hater2)} />
-            <input type="text" placeholder="Enter hater 2's name" value={hater2} onChange={(e) => onChange(hater1, e.target.value)} />
-        </div>
+        <>
+            <input
+                type="text"
+                placeholder="Hater 1's name"
+                value={hater1}
+                onChange={(e) => onChange(e.target.value, hater2)}
+                className={cssClasses} />
+            <input
+                type="text"
+                placeholder="Hater 2's name"
+                value={hater2}
+                onChange={(e) => onChange(hater1, e.target.value)}
+                className={cssClasses} />
+        </>
     );
 }
 
@@ -18,9 +29,9 @@ function HaterList() {
         return h.length === 0 || h.some(pair => pair[0] === "" || pair[1] === "");
     }
     return (
-        <div className="flex flex-col gap-4">
+        <div className="flex flex-col gap-4 max-w-9/10 my-5 mx-auto">
             {haters.map((pair, index) => (
-                <div key={index} className="flex flex-row justify-center gap-4">
+                <div key={index} className="flex flex-row justify-center gap-4 mx-2">
                     <PairOfHaters key={index} hater1={pair[0]} hater2={pair[1]} onChange={(hater1, hater2) => {
                         const newHaters = [...haters];
                         newHaters[index] = [hater1, hater2];
@@ -54,7 +65,8 @@ function HaterList() {
                     const canBeSeated = canSeat([], haters);
                     setResult(canBeSeated ? "Yes, they can be seated at two tables!" : "No, they cannot be seated at two tables!");
                 }}>Can these haters be seated at two tables?</button>
-            {result && <p>{result}</p>}
+            {result ? <p>{result}</p> : <span><br /></span>}
+            <br />
         </div>
     );
 }
